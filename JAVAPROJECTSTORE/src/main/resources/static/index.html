@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f5f0">
+    <title>Unique Sports — Built for the crease</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="#" aria-label="Unique Sports home"><span class="brand-mark">U<span>.</span></span><span>unique<span class="brand-light">sports</span></span></a>
+    <nav><a href="#shop">Shop</a><a href="#story">Our game</a><a href="#orders">Orders</a></nav>
+    <div class="header-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark mode"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark mode</span></button>
+        <a class="cart-button" href="#bag" aria-label="Open shopping bag">Bag <span id="cart-count">0</span><span class="bag-icon">⌑</span></a>
+    </div>
+</header>
+
+<main>
+    <div id="home-view">
+    <section class="hero" id="story">
+        <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span> FOR THE LOVE OF THE GAME</div>
+            <h1>Own your<br>next <em>innings.</em></h1>
+            <p>Thoughtful cricket essentials for the early-morning net, the last-over finish, and everything in between.</p>
+            <a class="button button-dark" href="#shop">Explore the collection <span>↘</span></a>
+            <div class="hero-note"><span class="note-stars">★★★★★</span> Gear up. Show up. Play your game.</div>
+        </div>
+        <div class="hero-art">
+            <img src="/images/cricket-kit.jpg" alt="Cricket kit laid out on the grass">
+            <div class="art-label"><span>01 / 06</span><strong>Made for match day</strong></div>
+            <div class="round-stamp">PLAY<br>YOUR<br>GAME<span>✳</span></div>
+        </div>
+        <div class="hero-bottom"><span>DESIGNED FOR THE CREASE</span><span>SCROLL TO EXPLORE ↓</span></div>
+    </section>
+
+    <section class="shop-section" id="shop">
+        <div class="section-heading">
+            <div><div class="eyebrow"><span class="eyebrow-line"></span> THE GOOD STUFF</div><h2>Find your <em>edge.</em></h2></div>
+            <p>Hand-picked essentials. No noise,<br>just gear you can count on.</p>
+        </div>
+        <div class="category-row" id="category-filters"></div>
+        <div class="collection-tools">
+            <span class="results-count" id="results-count"></span>
+            <label class="search-box"><span aria-hidden="true">⌕</span><input id="product-search" type="search" placeholder="Search cricket gear" aria-label="Search cricket gear"></label>
+        </div>
+        <div class="product-grid" id="product-grid"><div class="loading">Getting the kit ready…</div></div>
+    </section>
+
+    <section class="welcome-banner">
+        <div class="welcome-icon">✳</div>
+        <div><span class="eyebrow">A LITTLE SOMETHING FOR YOUR FIRST ORDER</span><h2>New to the team? <em>Save 10%.</em></h2><p>Use <strong>WELCOME10</strong> at checkout. First order only.</p></div>
+        <a href="#shop" class="text-link">Find your gear <span>↗</span></a>
+    </section>
+
+    <section class="promise-row">
+        <div><span>01</span><strong>Gear that goes the distance</strong><p>Picked for quality, comfort, and the long game.</p></div>
+        <div><span>02</span><strong>Your order, your way</strong><p>Pay by UPI, card, or when it reaches your door.</p></div>
+        <div><span>03</span><strong>Here for the whole innings</strong><p>Need to cancel? Your order updates automatically.</p></div>
+    </section>
+    </div>
+
+    <section class="page-view bag-view" id="bag-view" hidden>
+        <a class="back-link" href="#shop">← Continue shopping</a>
+        <div class="page-heading"><div class="eyebrow"><span class="eyebrow-line"></span> YOUR KIT</div><h1>Your bag <em id="bag-count"></em></h1><p>Review your gear, add a first-order coupon, and check out when you’re ready.</p></div>
+        <div class="bag-layout">
+            <div class="bag-items" id="bag-items"></div>
+            <aside class="checkout-card">
+                <div class="eyebrow"><span class="eyebrow-line"></span> ORDER SUMMARY</div>
+                <h2>Make it official.</h2>
+                <div class="coupon-box">
+                    <label for="coupon-code">Coupon code</label>
+                    <div class="coupon-entry"><input id="coupon-code" placeholder="WELCOME10" autocomplete="off"><button type="button" class="button button-outline" id="apply-coupon">Apply</button></div>
+                    <p class="coupon-message" id="coupon-message">WELCOME10 gives new customers 10% off.</p>
+                </div>
+                <div class="summary-lines"><div><span>Subtotal</span><span id="bag-subtotal">₹0</span></div><div><span>Discount</span><span id="bag-discount">− ₹0</span></div><div class="summary-total"><strong>Total</strong><strong id="bag-total">₹0</strong></div></div>
+                <form id="checkout-form">
+                    <label>Your name<input name="customerName" required autocomplete="name" placeholder="How should we address you?"></label>
+                    <label>Email address<input name="customerEmail" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+                    <label>Payment method<select name="paymentMethod" required><option value="UPI">UPI</option><option value="CREDIT_CARD">Credit card</option><option value="DEBIT_CARD">Debit card</option><option value="CASH_ON_DELIVERY">Cash on delivery</option></select></label>
+                    <p class="payment-note">Payment choice is recorded for this project; card details are not collected and payments are not processed.</p>
+                    <button class="button button-dark submit-button" type="submit" id="place-order">Place order <span>→</span></button>
+                    <p class="form-message" id="form-message" role="status"></p>
+                </form>
+            </aside>
+        </div>
+    </section>
+
+    <section class="page-view orders-view" id="orders-view" hidden>
+        <a class="back-link" href="#shop">← Continue shopping</a>
+        <div class="page-heading"><div class="eyebrow"><span class="eyebrow-line"></span> YOUR ACCOUNT</div><h1>Your <em>orders.</em></h1><p>Keep track of your cricket kit and manage recent orders.</p></div>
+        <div id="orders-list"></div>
+    </section>
+</main>
+
+<footer><a class="brand" href="#"><span class="brand-mark">U<span>.</span></span><span>unique<span class="brand-light">sports</span></span></a><span>For the love of cricket. © 2025 Unique Sports</span><a href="#shop">Back to top ↑</a></footer>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="/app.js"></script>
+</body>
+</html>
